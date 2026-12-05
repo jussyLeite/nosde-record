@@ -109,11 +109,8 @@
 ===================================================== */
 
 .song-table-info {
-
   display: flex;
-
   align-items: center;
-
   gap: 12px;
 }
 
@@ -121,11 +118,8 @@
 .song-table-info img {
 
   width: 46px;
-
   height: 46px;
-
   object-fit: cover;
-
   border-radius: 5px;
 }
 
@@ -133,9 +127,7 @@
 .song-table-info div {
 
   display: flex;
-
   flex-direction: column;
-
   gap: 4px;
 }
 
@@ -164,24 +156,17 @@
 
 .song-status {
 
-  padding:
-    4px 9px;
-
+  padding:4px 9px;
   border-radius: 20px;
-
   font-size: 11px;
-
   font-weight: 500;
+  display: inline-block;
 }
-
 
 .song-status.published {
 
-  background:
-    rgba(29, 185, 84, 0.12);
-
-  color:
-    var(--nosde-success);
+ background: rgba(29, 185, 84, 0.12);
+ color:var(--nosde-success);
 }
 
 
@@ -190,28 +175,19 @@
   background:
     var(--nosde-red-soft);
 
-  color:
-    var(--nosde-red-light);
+  color: var(--nosde-red-light);
 }
 
 
 .song-status.processing {
-
-  background:
-    rgba(245, 166, 35, 0.12);
-
-  color:
-    var(--nosde-warning);
+  background:rgba(245, 166, 35, 0.12);
+  color: var(--nosde-warning);
 }
 
 
 .song-status.rejected {
-
-  background:
-    rgba(226, 33, 52, 0.12);
-
-  color:
-    var(--nosde-error);
+  background: rgba(226, 33, 52, 0.12);
+  color:var(--nosde-error);
 }
 
 

@@ -12,6 +12,7 @@ export interface Demo {
   obs?: string;
 }
 
+
 export interface Pagination {
   page: number;
   limit: number;

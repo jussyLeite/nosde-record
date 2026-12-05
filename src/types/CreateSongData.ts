@@ -1,11 +1,8 @@
 export interface CreateSongData {
-  id: string;
-  nomeArtistico: string;
-  email: string;
-  audioUrl: string;
-  mensagem: String;
-  status: String;
-  createdAt: String;
-  updatedAt: String;
-  obs: String;
+  title: string;
+  genre: string;
+  description?: string;
+
+  cover: File;
+  audio: File;
 }

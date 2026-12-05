@@ -1,5 +1,5 @@
 // src/services/demoService.ts
-import type { Demo, DemosApiResponse } from "../types/Demo";
+import type { Demo, DemosApiResponse, DemoStatus } from "../types/Demo";
 import { api } from "./api";
 
 // Interface que define o que o backend espera receber
@@ -40,6 +40,19 @@ export const demoService = {
 
 export async function getAllDemos(page = 1, limit = 10): Promise<DemosApiResponse> {
   const response = await api.get<DemosApiResponse>(`/demo/all?page=${page}&limit=${limit}`);
+  
+  return response.data;
+}
+
+export async function updateDemoStatus(
+  demoId: string, 
+  status: DemoStatus, 
+  obs?: string
+): Promise<any> {
+  const response = await api.patch(`/demo/${demoId}/status`, {
+    status,
+    obs ,
+  });
   
   return response.data;
 }

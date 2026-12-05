@@ -23,6 +23,7 @@ import SubmissionsPage from "../features/admin/pages/Submissions";
 import SongReviewPage from "../features/admin/pages/SongReviewPage";
 import UsersPage from "../features/admin/pages/UsersPage";
 import DemoPage from "../features/admin/pages/demo";
+import DemoReviewPage from "../features/admin/pages/DemoReviewPage";
 
 export default function AppRoutes() {
   return (
@@ -77,6 +78,12 @@ export default function AppRoutes() {
            path="demos"
            element={ <DemoPage />}
            />
+
+          <Route 
+            path="demo/:id" 
+            element={<DemoReviewPage />} 
+          />
+         
 
           <Route
            path="submission"

@@ -5,6 +5,7 @@ import type { Demo, Pagination } from "../../../types/Demo"; // Ajusta o caminho
 
 import "../styles/demoPage.css"; // Importa o teu ficheiro CSS dedicado
 import SongPlayButton from "../../Artist/component/SongPlayButton";
+import { useNavigate } from "react-router-dom";
 
 export default function DemoPage() {
   const auth = useAuth();
@@ -15,6 +16,7 @@ export default function DemoPage() {
 
   const { user } = auth;
   const userName = user?.name || "Administrador";
+  const navigate = useNavigate();
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -23,6 +25,10 @@ export default function DemoPage() {
   const [pagination, setPagination] = useState<Pagination | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const limit = 6;
+  const [search, setSearch] = useState("");
+  const [data, setGenreFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("all");
+  //const [sortBy, setSortBy] = useState<SortOption>("latest");
 
   useEffect(() => {
     loadDemos(currentPage);
@@ -78,11 +84,12 @@ export default function DemoPage() {
       {/* Caixa Principal / Tabela */}
       <div className="demo-card-box">
         <div className="demo-card-header">
-          <h2>Músicas submetidas</h2>
+          <h2>Demos submetidas</h2>
           <span className="demo-count-badge">
             {pagination ? `${pagination.totalItems} músicas no total` : "A carregar..."}
           </span>
         </div>
+
 
         {error && <div className="demo-error-message">{error}</div>}
 
@@ -94,6 +101,7 @@ export default function DemoPage() {
                 <th>Música / Artista</th>
                 <th>Email</th>
                 <th>Status</th>
+                <th>Obs</th>
                 <th>Data</th>
               </tr>
             </thead>
@@ -117,7 +125,12 @@ export default function DemoPage() {
                     : index + 1;
 
                   return (
-                    <tr key={demo.id} className="demo-table-row">
+                    <tr key={demo.id} 
+                    className="demo-table-row"
+                    onClick={() => navigate(`/admin/demo/${demo.id}`)}
+                    style={{ cursor: "pointer"}}
+                    >
+  
                       <td className="demo-index-cell">{itemNumber}</td>
                       
                       <td className="demo-song-cell">
@@ -146,9 +159,15 @@ export default function DemoPage() {
                         </span>
                       </td>
 
+                      <td className="demo-obs-cell">
+                        { demo.obs || '-'}
+                      </td>
+
                       <td className="demo-date-cell">
                         {formatDate(demo.createdAt)}
                       </td>
+
+                     
                     </tr>
                   );
                 })

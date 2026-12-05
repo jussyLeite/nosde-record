@@ -62,16 +62,17 @@
 }
 
 .badge {
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: bold;
+  padding:4px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  display: inline;
   width: fit-content;
-  text-transform: uppercase;
 }
 
 .pending { background: rgba(255, 165, 0, 0.2); color: orange; border: 1px solid orange; }
 .published { background: rgba(30, 215, 96, 0.2); color: #1ed760; border: 1px solid #1ed760; }
+.approved { background: rgba(30, 215, 96, 0.2); color: #1ed760; border: 1px solid #1ed760; }
 .processing { background: rgba(0, 150, 255, 0.2); color: #0096ff; border: 1px solid #0096ff; }
 .rejected { background: rgba(255, 77, 77, 0.2); color: #ff4d4d; border: 1px solid #ff4d4d; }
 .draft { background: rgba(255, 255, 255, 0.1); color: #aaa; border: 1px solid #aaa; }
@@ -164,7 +165,7 @@
 
 .btnApprove { background-color: #138d3e; color: #000; }
 .btnReject { background-color: #741717; color: #fff; }
-.btnProcess { background-color: #053658; color: #fff; }
+.btnProcess { background-color: #dda711; color: #fff; }
 
 .loading, .error {
   padding: 64px;
