@@ -154,7 +154,9 @@ export default function LoginPage() {
         <hr className={styles.divider} />
 
         <p className={styles.footerText}>
-          Não tens uma conta? <span className={styles.link}>Regista-te no Spotify.</span>
+          Não tens uma conta? <a href="/register">
+            <span className={styles.link}>Regista-te na Nosderecord.</span>
+            </a>
         </p>
       </main>
     </div>

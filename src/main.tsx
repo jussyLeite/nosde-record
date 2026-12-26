@@ -1,7 +1,8 @@
 //main.tsx
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
+import 'font-awesome/css/font-awesome.min.css';
+import './index.css';
 import App from './App.tsx'
 // Importação global do Font Awesome tradicional
 import 'font-awesome/css/font-awesome.min.css';
