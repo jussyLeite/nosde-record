@@ -24,6 +24,7 @@ import SongReviewPage from "../features/admin/pages/SongReviewPage";
 import UsersPage from "../features/admin/pages/UsersPage";
 import DemoPage from "../features/admin/pages/demo";
 import DemoReviewPage from "../features/admin/pages/DemoReviewPage";
+import RegisterPage from "../features/auth/RegisterPage";
 
 export default function AppRoutes() {
   return (
@@ -42,6 +43,11 @@ export default function AppRoutes() {
         <Route
           path="/login"
           element={<LoginPage />}
+        />
+
+         <Route
+          path="/register"
+          element={<RegisterPage />}
         />
 
 

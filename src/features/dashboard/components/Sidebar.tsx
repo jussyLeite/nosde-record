@@ -9,13 +9,13 @@ export default function Sidebar({ onRequiredAuth }: SidebarProps) {
   return (
     <div className={styles.sidebar}>
       <div className={styles.navBlock}>
-        <div className={styles.navItemActive}><span>🏠</span> Início</div>
-        <div className={styles.navItem}><span>🔍</span> Procurar</div>
+        <div className={styles.navItemActive}> <i className="fa fa-home" aria-hidden="true"></i> Início</div>
+        <div className={styles.navItem}><i className="fa fa-search" aria-hidden="true"></i> Procurar</div>
       </div>
 
       <div className={styles.libraryBlock}>
         <div className={styles.libraryHeader}>
-          <div className={styles.libraryTitle}><span>📚</span> A tua Biblioteca</div>
+          <div className={styles.libraryTitle}><i className="fa fa-book" aria-hidden="true"></i> A tua Biblioteca</div>
           <button className={styles.plusBtn} onClick={onRequiredAuth}>+</button>
         </div>
 
