@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "../../../context/AuthContext";
 import styles  from "../../admin/styles/AdminArtists.module.css";
 import SongAdminTable from "../component/SongAdminTable";
-import { getAllArtist, type Artist } from "../../../services/artrist.serivice";
+import { getAllArtist, type Artist } from "../../../services/artist.service";
 import SongAdminArtistTable from "../component/SongAdminArtistTable";
 import ArtistDetailsDialog from "../component/ArtistDetailsDialog";
 

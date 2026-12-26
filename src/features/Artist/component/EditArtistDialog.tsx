@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import type {
   Artist,
   UpdateArtistData,
-} from "../../../services/artrist.serivice";
+} from "../../../services/artist.service";
 import "../styles/EditArtistDialog.css";
 
 interface EditArtistDialogProps {

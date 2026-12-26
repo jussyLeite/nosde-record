@@ -15,3 +15,11 @@ export interface Artist
     updatedAt: string; 
     user: ArtistUser; 
 }
+
+export interface LatestArtist
+{
+    id: string,
+    stageName: string,
+    imageUrl: string,
+    createdAt: string,
+}

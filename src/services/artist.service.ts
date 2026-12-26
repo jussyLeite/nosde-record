@@ -1,3 +1,4 @@
+import type { LatestArtist } from "../types/Artist";
 import { api } from "./api";
 
 /**
@@ -37,6 +38,11 @@ export interface Artist {
 interface ArtistResponse {
   success: boolean;
   data: Artist;
+}
+
+interface LatestArtistResponse{
+  success: boolean;
+  data: LatestArtist[]
 }
 
 interface ArtistResponse2 {
@@ -115,6 +121,15 @@ export async function updateMyArtistProfile(
   const response = await api.put<ArtistResponse>(
     "/artists/me",
     data
+  );
+
+  return response.data.data;
+}
+
+
+export async function getLatestArtists(): Promise<LatestArtist[]>{
+  const response = await api.get<LatestArtistResponse>(
+    "/artists/latest"
   );
 
   return response.data.data;

@@ -5,7 +5,7 @@ import {
   getMyArtistProfile,
   updateMyArtistProfile,
   type Artist,
-} from "../../../services/artrist.serivice";
+} from "../../../services/artist.service";
 import EditArtistDialog from "../component/EditArtistDialog";
 
 
