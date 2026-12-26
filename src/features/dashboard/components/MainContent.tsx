@@ -11,6 +11,10 @@ import ArtistsSection from "../../../components/ArtistsSection";
 import MusicCard from "../../../components/MusicCard";
 import MusicSection from "../../../components/MusicSection";
 import DemoForm from "./DemoForm";
+import { getAllPopularSongs } from "../../../services/song.service";
+import type { Song } from "../../../types/Song";
+import type { LatestArtist } from "../../../types/Artist";
+import { getLatestArtists } from "../../../services/artist.service";
 
 const images = [
   disk,
@@ -40,6 +44,64 @@ export default function MainContent({ onNavigateToLogin }: MainContentProps) {
 
 
   const [current, setCurrent] = useState(0);
+  const [popularSongs, setPopularSongs]  = useState<Song[]>([]);
+  const [latestArtists, setLatestArtists]  = useState<LatestArtist[]>([]);
+
+
+
+  const loadLatestArtist = async () => {
+    try {
+      // setLoading(true);
+      // setError(null);
+
+      const data = await getLatestArtists();
+
+      const sortedLatestArtist = [...data].sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() -
+          new Date(a.createdAt).getTime()
+      );
+
+      setLatestArtists(sortedLatestArtist);
+      console.log("Latest Artist");  // artrist.serivice.ts
+        console.log(sortedLatestArtist);
+      /// console.log(s)
+    } catch (error) {
+      console.error("Error loading latest artists:", error);
+
+    } finally {
+      // setLoading(false);
+    }
+  };
+
+
+  const loadSongs = async () => {
+    try {
+      // setLoading(true);
+      // setError(null);
+      const data = await getAllPopularSongs();
+
+      const sortedSongs = [...data].sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() -
+          new Date(a.createdAt).getTime()
+      );
+
+      setPopularSongs(sortedSongs);
+      console.log("POPULAR SONGS");
+      /// console.log(s)
+    } catch (error) {
+      console.error("Error loading music:", error);
+
+    } finally {
+      // setLoading(false);
+    }
+  };
+  
+    useEffect(() => {
+      loadSongs();
+      loadLatestArtist();
+    }, []);
   
     useEffect(() => {
       const interval = setInterval(() => {
@@ -47,6 +109,8 @@ export default function MainContent({ onNavigateToLogin }: MainContentProps) {
       }, 5000);
       return () => clearInterval(interval);
     }, []);
+
+
   
     const nextSlide = () => {
       setCurrent((prev) => (prev + 1) % slides.length);
@@ -57,7 +121,7 @@ export default function MainContent({ onNavigateToLogin }: MainContentProps) {
     };
   
 
-  const popularSongs: MediaItem[] = [
+  const popular: MediaItem[] = [
     { id: 1, title: "Coringa", subtitle: "Preto Show, Kelson Most Wanted...", imageUrl: disk, isExplicit: true },
     { id: 2, title: "Dai Dai", subtitle: "Shakira, Burna Boy", imageUrl: artist2 },
     { id: 3, title: "Vai Acontecer", subtitle: "Tshunami, Nilo", imageUrl: artist2, isExplicit: true },
@@ -149,13 +213,13 @@ export default function MainContent({ onNavigateToLogin }: MainContentProps) {
           <span className={styles.seeAll} onClick={onNavigateToLogin}>Mostrar tudo</span>
         </div>
         <div className={styles.grid}>
-          {popularSongs.map((song) => (
-            <div key={song.id} className={styles.card} onClick={onNavigateToLogin}>
-              <img src={song.imageUrl} alt={song.title} className={styles.mediaImg} />
-              <h3 className={styles.cardTitle}>{song.title}</h3>
+          {latestArtists.map((artist) => (
+            <div key={artist.id} className={styles.card} onClick={onNavigateToLogin}>
+              <img src={artist.imageUrl ?? disk } alt={artist.stageName} className={styles.mediaImg} />
+              <h3 className={styles.cardTitle}>{artist.stageName}</h3>
               <p className={styles.cardSubtitle}>
-                {song.isExplicit && <span className={styles.explicitBadge}>E</span>}
-                {song.subtitle}
+                {true && <span className={styles.explicitBadge}>E</span>}
+                {artist.stageName}
               </p>
             </div>
           ))}
@@ -163,7 +227,7 @@ export default function MainContent({ onNavigateToLogin }: MainContentProps) {
       </section>
 
 
-      <section className={styles.section}>
+       <section className={styles.section}>
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle} onClick={onNavigateToLogin}>Músicas populares</h2>
           <span className={styles.seeAll} onClick={onNavigateToLogin}>Mostrar tudo</span>
@@ -171,11 +235,11 @@ export default function MainContent({ onNavigateToLogin }: MainContentProps) {
         <div className={styles.grid}>
           {popularSongs.map((song) => (
             <div key={song.id} className={styles.card} onClick={onNavigateToLogin}>
-              <img src={song.imageUrl} alt={song.title} className={styles.mediaImg} />
+              <img src={song.coverImage ?? ''} alt={song.title} className={styles.mediaImg} />
               <h3 className={styles.cardTitle}>{song.title}</h3>
               <p className={styles.cardSubtitle}>
-                {song.isExplicit && <span className={styles.explicitBadge}>E</span>}
-                {song.subtitle}
+                {true && <span className={styles.explicitBadge}>E</span>}
+                {song.artist?.stageName /*song.subtitle*/}
               </p>
             </div>
           ))}

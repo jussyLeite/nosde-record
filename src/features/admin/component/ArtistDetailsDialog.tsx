@@ -1,7 +1,7 @@
 // src/features/dashboard/components/ArtistDetailsDialog.tsx
 import React, { useState, useEffect } from "react";
-import { userService, type UserDetail } from "../../../services/artrist.serivice";
-import { type Artist } from "../../../services/artrist.serivice"; // ou o teu tipo de artista
+import { userService, type UserDetail } from "../../../services/artist.service";
+import { type Artist } from "../../../services/artist.service"; // ou o teu tipo de artista
 import styles from "../styles/ArtistDetailsDialog.module.css";
 
 interface ArtistDetailsDialogProps {

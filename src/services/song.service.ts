@@ -29,6 +29,14 @@ export async function getAllSongs(): Promise<Song[]> {
   return response.data.data;
 }
 
+export async function getAllPopularSongs(): Promise<Song[]>{
+  const response = await api.get<SongsResponse>(
+    "/songs/popular"
+  );
+
+  return response.data.data;
+}
+
 export async function getAllSongsByStatus(status: SongStatus | string): Promise<Song[]> {
   // O Axios converte o objeto 'params' automaticamente em query string: /songs/all?status=PENDING
   const response = await api.get<SongsResponse>("songs/all/status", {
